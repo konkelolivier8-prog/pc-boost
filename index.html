@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC BOOST — Darmowa optymalizacja PC</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2940}
+.logo{font-size:25px;font-weight:900;color:#42a5ff}
+nav a{color:#c6d5e9;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:75px 7%;background:radial-gradient(ellipse at 80% 20%,#123b70 0%,#080d18 55%)}
+.tag{color:#42a5ff;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);margin:18px 0}
+h1 span{color:#42a5ff}
+.hero p{color:#aabbd2;line-height:1.7;max-width:570px}
+.btn{display:inline-block;background:#1689f8;color:white;border:0;border-radius:10px;padding:14px 20px;font-weight:bold;text-decoration:none;margin-top:15px;cursor:pointer}
+section{padding:45px 7%}
+h2{font-size:30px}
+.sub{color:#9eafc6;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin-top:25px}
+.card{background:#101a2b;border:1px solid #233653;border-radius:16px;padding:22px}
+.card h3{margin-top:5px}
+.card p{color:#aabbd2;line-height:1.6;font-size:14px}
+.emoji{font-size:28px}
+.tool{background:#101a2b;border:1px solid #29405f;border-radius:16px;padding:22px;margin-top:20px}
+button,input{font:inherit}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #334966;background:#080f1c;color:white;margin:9px 0}
+#result{color:#65b8ff;line-height:1.6}
+footer{padding:30px 7%;color:#8294ad;border-top:1px solid #1c2940;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ PC BOOST</div>
+<nav><a href="#boosty">Boosty</a><a href="#narzedzia">Narzędzia</a><a href="#konto">Konto</a></nav>
+</header>
+
+<div class="hero">
+<div class="tag">⚡ DARMOWA PLATFORMA DLA GRACZY</div>
+<h1>Twój komputer.<br><span>Twoja przewaga.</span></h1>
+<p>Popraw stabilność komputera, poznaj ustawienia Fortnite i sprawdź swoje połączenie internetowe. Wszystko w jednym miejscu.</p>
+<a class="btn" href="#boosty">ODKRYJ BOOSTY →</a>
+</div>
+
+<section id="boosty">
+<h2>🚀 Strefa optymalizacji</h2>
+<p class="sub">Poradniki i ustawienia, które pomogą Ci zadbać o komputer.</p>
+<div class="grid">
+<div class="card"><div class="emoji">🎮</div><h3>Fortnite BOOST</h3><p>Poradnik ustawień gry, grafiki i stabilności FPS.</p></div>
+<div class="card"><div class="emoji">🪟</div><h3>Windows 11 BOOST</h3><p>Jak zadbać o system i ograniczyć zbędne obciążenie.</p></div>
+<div class="card"><div class="emoji">🔴</div><h3>AMD Adrenalin</h3><p>Poradnik ustawień sterowników kart AMD Radeon.</p></div>
+<div class="card"><div class="emoji">📊</div><h3>Diagnostyka PC</h3><p>Sprawdź podstawowe informacje o swoim komputerze.</p></div>
+</div>
+</section>
+
+<section id="narzedzia">
+<h2>🛠️ Darmowe narzędzia</h2>
+<div class="tool">
+<h3>🌐 Test połączenia</h3>
+<p class="sub">Sprawdź orientacyjny czas odpowiedzi połączenia z serwerem testowym. To nie jest ping do serwera Fortnite.</p>
+<button class="btn" onclick="pingTest()">URUCHOM TEST PINGU</button>
+<p id="pingResult">Wynik pojawi się tutaj.</p>
+</div>
+<div class="tool">
+<h3>📡 Informacje o sieci</h3>
+<button class="btn" onclick="networkTest()">SPRAWDŹ SIEĆ</button>
+<p id="networkResult">Informacje pojawią się tutaj.</p>
+</div>
+</section>
+
+<section id="konto">
+<h2>👤 Strefa użytkownika</h2>
+<div class="tool">
+<p class="sub">Logowanie i konta użytkowników dodamy w kolejnym etapie. Ta wersja strony nie zbiera haseł ani nie wysyła kodów logowania.</p>
+<p>🔒 Bezpieczny rozwój PC BOOST — krok po kroku.</p>
+</div>
+</section>
+
+<footer>
+⚡ PC BOOST © 2026 · Darmowa platforma dla graczy<br><br>
+Pamiętaj: przed zmianą ustawień systemu utwórz punkt przywracania. Korzystaj tylko ze sprawdzonych poradników.
+</footer>
+
+<script>
+async function pingTest(){
+const out=document.getElementById("pingResult");
+out.textContent="Testowanie połączenia...";
+try{
+let start=performance.now();
+await fetch("https://www.cloudflare.com/cdn-cgi/trace?test="+Date.now(),{cache:"no-store",mode:"no-cors"});
+let ms=Math.round(performance.now()-start);
+out.textContent="Orientacyjny czas odpowiedzi: "+ms+" ms. Wynik dotyczy połączenia z serwerem testowym, nie Fortnite.";
+}catch(e){out.textContent="Nie udało się wykonać testu. Sprawdź połączenie internetowe."}
+}
+async function networkTest(){
+const out=document.getElementById("networkResult");
+out.textContent="Pobieranie informacji...";
+try{
+let r=await fetch("https://ipapi.co/json/");
+let d=await r.json();
+out.textContent="Dostawca: "+(d.org||"Nieznany")+" · Lokalizacja: "+(d.city||"Nieznana")+", "+(d.country_name||"");
+}catch(e){out.textContent="Nie udało się pobrać informacji o sieci."}
+}
+</script>
+</body>
+</html>
